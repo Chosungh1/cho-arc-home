@@ -8,9 +8,9 @@ function wc(w){return card('#p-'+w.n,'p/'+w.f+'/'+w.i[0]+'.jpg',w.t,[w.v||CN[w.c
 function pc(p){return card('#q-'+p.i,'r/'+p.i+'.jpg',p.t,p.u)}
 $('#picks').innerHTML=W.slice(0,9).map(wc).join('');$('#wn').textContent=W.length;if($('#upicks')){$('#upicks').innerHTML=PL.slice(0,4).map(pc).join('');$('#un').textContent=PL.length}
 var cat,go=false,grid=$('#works'),pl=$('#plans'),fil=$('#filters');grid.innerHTML=W.map(wc).join('');if(pl)pl.innerHTML=PL.map(pc).join('');
-$$('.card',grid).forEach(function(a,i){a.dataset.c=W[i].c});
+$$('.card',grid).forEach(function(a,i){a.dataset.c=W[i].c+(W[i].c2?' '+W[i].c2:'')});
 window.CATS.concat(pl?[['plan','도면에 머문 건축']]:[]).forEach(function(c){var b=el('<button type="button" data-c="'+c[0]+'">'+c[1]+'</button>');b.onclick=function(){var u=location.hash=='#unbuilt';if(c[0]=='plan'){if(!u){go=true;location.hash='unbuilt'}}else{setCat(c[0]);if(u){go=true;location.hash='project'}}};fil.appendChild(b)});
-function setCat(c){cat=c;$$('button',fil).forEach(function(b){b.setAttribute('aria-pressed',b.dataset.c==c)});grid.hidden=c=='plan';grid.toggleAttribute('data-all',c=='all');$$('.card',grid).forEach(function(a){a.hidden=c!='all'&&a.dataset.c!=c});if(pl){$('#plan').hidden=c!='all'&&c!='plan';$('#plan').style.marginTop=c=='plan'?'0':''}}
+function setCat(c){cat=c;$$('button',fil).forEach(function(b){b.setAttribute('aria-pressed',b.dataset.c==c)});grid.hidden=c=='plan';grid.toggleAttribute('data-all',c=='all');$$('.card',grid).forEach(function(a){a.hidden=c!='all'&&a.dataset.c.split(' ').indexOf(c)<0});if(pl){$('#plan').hidden=c!='all'&&c!='plan';$('#plan').style.marginTop=c=='plan'?'0':''}}
 setCat('all');
 $('#services').innerHTML=window.SERVICES.map(function(s,i){return '<li><h3>'+s[0]+'</h3><p>'+s[1]+'</p>'+(i==5?'<a href="https://check.cho-arc.com/" target="_blank" rel="noopener">1분 확인하기</a>':'')+'</li>'}).join('');
 $('#yl').innerHTML=window.YEARS.map(function(y){var c=window.ALL.filter(function(a){return a[0]==y[0]})[0];return '<li><h3>'+y[0]+(c?'<i>인허가 '+c[1]+'건</i>':'')+'</h3><ul>'+y[1].map(function(r){return '<li><span>'+(r[2]?'<a href="#p-'+r[2]+'">'+r[0]+'</a>':r[0])+'</span><span>'+r[1]+'</span></li>'}).join('')+'</ul></li>'}).join('');
