@@ -56,10 +56,11 @@ window.YEARS=[
 ["2017",[["사무소 개업",""]]]
 ];
 window.MEDIA=[
-["sea","시간의 바다","2020","VR 영상, 멈춰 서야 들리는 바다"],
-["square","Square 1-4","2018","한 평짜리 빛의 방 넷"],
-["f1","F1","2018","몸에 꼭 맞는, 바퀴 달린 집"],
-["garden","소리정원","2017","소리가 쌓여 지형이 된 정원"],
-["cube","Mono cube","2015","소리를 내면 맑아지는 방"]
+["sea-l","시간의 바다","2020, VR 영상","멀리 뜬 해를 향해 바다를 건넌다. 거리는 좀처럼 좁혀지지 않고, 나아가기를 멈추면 그제야 둘레의 소리와 혼잣말이 들려온다. 소리와 목소리는 Jasmine K.","You keep crossing the sea towards a far sun, and the distance hardly closes. Only when you stop do the sounds around you, and a low murmur, begin to be heard. Sound and voice by Jasmine K."],
+["square-l","Square 1-4","2018, 미디어 설치와 퍼포먼스","한 평을 단위로 세운 빛의 방 넷. 작가가 그 사이에 앉아 소리를 내면 빛이 따라 움직이고, 네 방은 하나로 모였다가 다시 흩어진다.","Four rooms of light, each built to the measure of one pyeong. The artist sits among them making sound, the light follows, and the four rooms gather into one and scatter again."],
+["f1-l","F1","2018, 설치","집은 얼마나 작아질 수 있을까. 단열재를 몸의 윤곽대로 파내고 바퀴를 달아 서울역으로 끌고 갔다. 지나던 사람들이 그 안에 들어가 보았다.","How small can a house become? Insulation was carved to the outline of a body, set on wheels and pulled to Seoul Station, where people passing by tried it for themselves."],
+["garden-l","소리정원","2017, 사운드 설치","채집한 소리를 빛과 높낮이로 옮겨 쌓았다. 소리마다 다른 지형이 솟고, 그 지형들이 모여 하나의 풍경을 이룬다.","Collected sounds are turned into light and height and built up. Each sound raises a terrain of its own, and together the terrains make one landscape."],
+["cube-l","Mono cube","2015, 인터랙티브 사운드 구조물","뿌연 벽으로 둘러싸인 방. 안에서 소리를 내면 벽이 맑아지고, 언덕 아래로 펼쳐진 정원이 나타난다.","A room with clouded walls. Make a sound inside and the walls turn clear, and the garden below the hill comes into view."]
 ];
+window.MEDIA_LINK="";
 window.ORDER=["13","04","12","07","15","23","06","11","09","28","29","22","24","25","26","27","05","03","01","14","08","16","02","17","18","21","19","20","10"];

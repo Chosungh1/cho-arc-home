@@ -16,7 +16,8 @@ $('#services').innerHTML=window.SERVICES.map(function(s,i){return '<li><h3>'+s[0
 $('#yl').innerHTML=window.YEARS.map(function(y){var c=window.ALL.filter(function(a){return a[0]==y[0]})[0];return '<li><h3>'+y[0]+(c?'<i>인허가 '+c[1]+'건</i>':'')+'</h3><ul>'+y[1].map(function(r){return '<li><span>'+(r[2]?'<a href="#p-'+r[2]+'">'+r[0]+'</a>':r[0])+'</span><span>'+r[1]+'</span></li>'}).join('')+'</ul></li>'}).join('');
 $('#all').innerHTML=window.ALL.map(function(y){return '<h3>'+y[0]+' <i>'+y[1]+'건</i></h3><ul>'+y[2].map(function(r){return '<li>'+r[0]+' '+r[1]+(r[2]!='설계'||r[3]?' <i>'+[r[2]!='설계'?r[2]:'',r[3]?r[3]+'건':''].filter(Boolean).join(', ')+'</i>':'')+'</li>'}).join('')+'</ul>'}).join('');
 $('#pub').innerHTML=window.PUBLIC.map(function(g){return '<div class="pg"><h3>'+g[0]+'</h3><ul>'+g[1].map(function(r){return '<li><span>'+r[0]+'</span><span>'+r[1]+(r[2]?', '+r[2]:'')+'</span></li>'}).join('')+'</ul></div>'}).join('');
-$('#media').innerHTML=window.MEDIA.map(function(m){return card('','a/'+m[0]+'.jpg',m[1],m[2]+'<br>'+m[3])}).join('');
+$('#mgrid').innerHTML=window.MEDIA.map(function(m,i){return '<figure><img alt="'+m[1]+'" src="a-'+m[0]+'.jpg" loading="lazy" style="aspect-ratio:'+(i?1.5:16/9)+'"><figcaption><b>'+m[1]+'</b><i>'+m[2]+'</i><p>'+m[3]+'</p><p class="en" lang="en">'+m[4]+'</p></figcaption></figure>'}).join('');
+$('#mlink').innerHTML=window.MEDIA_LINK?'<a class="btn" href="'+window.MEDIA_LINK+'" target="_blank" rel="noopener">작업 더 보기</a>':'';$('#mlink').hidden=!window.MEDIA_LINK;
 var item=$('#v-item'),f=$('#ask');
 function draw(kind,n){var plan=kind=='q',L=plan?PL:W,id=function(x){return plan?x.i:x.n},w=L.filter(function(x){return id(x)==n})[0];if(!w)return false;
  var t=T[n],rows=(plan?[['용도',w.u],['단계','도면에 머문 건축']]:[['용도',w.u],['규모',w.s],['위치',w.l],['업무',w.r],['단계',w.g],['이미지',w.k]]).filter(function(r){return r[1]});
@@ -28,7 +29,7 @@ function draw(kind,n){var plan=kind=='q',L=plan?PL:W,id=function(x){return plan?
  item.innerHTML='<div class="it"><h1 tabindex="-1">'+w.t+'</h1><p lang="en">'+t.e+'</p></div><div class="hd'+(pics[0][1]<1?' tall':'')+'">'+im(pics[0])+'<div><dl>'+rows.map(function(r){return '<div><dt>'+r[0]+'</dt><dd>'+r[1].replace(/([\d,.]+㎡)/,'<span class="nw">$1</span>')+'</dd></div>'}).join('')+'</dl><p class="tx">'+t.t[0]+'</p><p class="en" lang="en">'+t.t[1]+'</p><p class="lk">'+(link?'<a target="_blank" rel="noopener" href="'+link+'">3D 모형 보기</a>':'')+'<button type="button" class="da">'+'이 작업으로 문의하기</button></p></div></div>'+R+'<div class="mo"><h2>'+(plan?'도면에 머문 다른 건축':'다른 작품')+'</h2><div class="grid">'+more.map(plan?pc:wc).join('')+'</div></div>';
  $('.da',item).onclick=function(){f.elements.topic.value='건축 설계';if(!f.elements.msg.value)f.elements.msg.value=w.t+' 보고 문의드립니다.';go=true;location.hash='contact'};
  return true}
-var SUB={services:'about',years:'about','public':'about',all:'about',media:'about'},pos={},cur=null;
+var SUB={services:'about',years:'about','public':'about',all:'about'},pos={},cur=null;
 if('scrollRestoration' in history)history.scrollRestoration='manual';
 function route(first){var h=location.hash.slice(1),m=/^([pq])-(\d+)$/.exec(h),v='home',s=null;
  if(cur!==null)pos[cur]=scrollY;
