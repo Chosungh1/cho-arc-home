@@ -1,5 +1,5 @@
 window.PLANS=[
-{i:"233",t:"항사리 두 박공",u:"박공지붕, 2층",h:"https://sketchfab.com/3d-models/3-e6d469f399c846959e1546fbfa843815"},
+{i:"233",t:"항사리 두 박공",u:"박공지붕, 2층",v:[["233-2","발코니 쪽","큰 지붕 한 칸을 도려내 발코니를 그려 넣었다. 위층 방은 유리 한 겹 뒤로 물러서고, 아래층은 마당을 향해 길게 열린다.","The balcony side. One bay is drawn out of the large roof to make room for a balcony. The upper room sits back behind its glass, and the ground floor opens long towards the yard."],["233-3","뒤쪽","낮은 지붕이 높은 박공벽에 어깨를 댄다. 이쪽 벽에는 길게 선 문 하나만 두고, 나머지는 나무 그림자의 자리로 남겨 그렸다.","The back. The lower roof rests its shoulder against the tall gable wall. On this side the drawing keeps a single tall door and leaves the rest of the wall to the shadows of the trees."]]},
 {i:"176",t:"교평리 사옥",u:"업무시설",h:"https://sketchfab.com/3d-models/0316-61debea889ef453299128a1b9a05be27"},
 {i:"023",t:"광탄리 단독주택",u:"주택",h:"https://sketchfab.com/3d-models/0910-alt2-77df071c605749a8850e39621b3e7bac"},
 {i:"188",t:"왕창리 사무소",u:"업무시설",h:"https://sketchfab.com/3d-models/0917-2-b38367e4317d4859aa48cd63602e522f"},
